@@ -1,0 +1,104 @@
+erDiagram
+    USERS {
+      BIGINT id PK
+      VARCHAR username
+      VARCHAR password_hash
+      VARCHAR nickname
+      VARCHAR email
+      VARCHAR mobile
+      VARCHAR role
+      TINYINT status
+      DATETIME created_at
+      DATETIME updated_at
+    }
+
+    QUESTION_TYPES {
+      TINYINT id PK
+      VARCHAR code
+      VARCHAR name
+    }
+
+    QUESTIONS {
+      BIGINT id PK
+      TINYINT type_id FK
+      TINYINT subject
+      TEXT stem
+      TEXT analysis
+      DECIMAL score
+      TINYINT difficulty
+      VARCHAR image_url
+      DATETIME created_at
+      DATETIME updated_at
+    }
+
+    QUESTION_OPTIONS {
+      BIGINT id PK
+      BIGINT question_id FK
+      VARCHAR option_key
+      TEXT content
+      TINYINT is_correct
+    }
+
+    EXAM_PAPERS {
+      BIGINT id PK
+      VARCHAR title
+      TEXT description
+      TINYINT subject
+      DECIMAL total_score
+      INT duration_minutes
+      TINYINT is_random
+      BIGINT created_by FK
+      DATETIME created_at
+    }
+
+    EXAM_PAPER_QUESTIONS {
+      BIGINT id PK
+      BIGINT exam_paper_id FK
+      BIGINT question_id FK
+      INT ord
+      DECIMAL score
+    }
+
+    EXAM_RECORDS {
+      BIGINT id PK
+      BIGINT user_id FK
+      BIGINT exam_paper_id FK
+      DECIMAL score
+      TINYINT passed
+      DATETIME start_at
+      DATETIME end_at
+      DATETIME created_at
+    }
+
+    EXAM_RECORD_DETAILS {
+      BIGINT id PK
+      BIGINT exam_record_id FK
+      BIGINT question_id FK
+      TEXT answer
+      TINYINT is_correct
+      DECIMAL score_obtained
+    }
+
+    WRONG_QUESTIONS {
+      BIGINT id PK
+      BIGINT user_id FK
+      BIGINT question_id FK
+      DATETIME last_wrong_at
+      INT wrong_count
+    }
+
+    %% Relationships
+    QUESTION_TYPES ||--o{ QUESTIONS : "defines"
+    QUESTIONS ||--o{ QUESTION_OPTIONS : "has"
+
+    EXAM_PAPERS ||--o{ EXAM_PAPER_QUESTIONS : "contains"
+    QUESTIONS ||--o{ EXAM_PAPER_QUESTIONS : "included_in"
+
+    USERS ||--o{ EXAM_RECORDS : "takes"
+    EXAM_RECORDS ||--o{ EXAM_RECORD_DETAILS : "includes"
+    QUESTIONS ||--o{ EXAM_RECORD_DETAILS : "answered"
+
+    USERS ||--o{ WRONG_QUESTIONS : "maintains"
+    QUESTIONS ||--o{ WRONG_QUESTIONS : "is_marked"
+
+    QUESTIONS }o--o{ EXAM_PAPERS : "many_to_many_via" EXAM_PAPER_QUESTIONS
