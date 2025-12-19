@@ -1,0 +1,23 @@
+/* 简单原型样式 */
+body{font-family: Arial, Helvetica, sans-serif;margin:0;background:#f5f7fa;color:#222}
+.topbar{display:flex;align-items:center;justify-content:space-between;background:#2d6cdf;color:#fff;padding:10px 16px}
+.topbar .brand{font-weight:700}
+.nav{display:flex;align-items:center;gap:8px}
+.nav button{background:transparent;border:0;color:#fff;padding:6px 10px;cursor:pointer}
+.nav-right{margin-left:16px;display:flex;align-items:center;gap:8px}
+.nav button.right{background:#ffb86b;border-radius:4px;padding:6px 10px}
+main{padding:16px}
+.view{background:#fff;padding:16px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:16px}
+.toolbar{margin:8px 0;display:flex;gap:8px;align-items:center}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{border:1px solid #e6eef8;padding:8px}
+.muted{color:#666;margin-top:8px}
+.cards{display:flex;gap:12px}
+.card{flex:1;background:#fafcff;padding:12px;border:1px solid #e6eef8;border-radius:6px}
+
+/* modal */
+.modal{position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center}
+.modal-content{background:#fff;padding:16px;border-radius:6px;min-width:420px;position:relative}
+.modal-close{position:absolute;right:8px;top:8px;border:0;background:transparent;font-size:18px}
+.form-row{display:flex;gap:8px;margin-bottom:8px}
+.form-row label{flex:1}

@@ -1,0 +1,103 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>驾照考试系统 - 管理端 原型</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">驾照考试系统 - 管理端</div>
+    <nav class="nav">
+      <button data-view="dashboard">首页</button>
+      <button data-view="users">用户管理</button>
+      <button data-view="questions">试题管理</button>
+      <button data-view="exams">考试配置</button>
+      <button data-view="logs">日志管理</button>
+      <div class="nav-right">
+        <span id="current-user" class="muted"></span>
+        <button id="btn-logout" class="right">登出</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- Dashboard -->
+    <section id="view-dashboard" class="view">
+      <h2>后台首页</h2>
+      <div class="cards">
+        <div class="card"><h3>题库</h3><p id="stat-questions">-</p></div>
+        <div class="card"><h3>用户</h3><p id="stat-users">-</p></div>
+        <div class="card"><h3>试卷</h3><p id="stat-papers">-</p></div>
+      </div>
+      <p>欢迎，使用顶部导航访问各模块或登录以执行管理操作。</p>
+    </section>
+
+    <!-- Users -->
+    <section id="view-users" class="view" style="display:none">
+      <h2>用户管理</h2>
+      <div class="toolbar">
+        <button id="btn-new-user">新增用户</button>
+        <input id="user-search" placeholder="搜索用户名"> <button id="btn-search-user">搜索</button>
+      </div>
+      <table id="users-table" class="table">
+        <thead><tr><th>ID</th><th>用户名</th><th>昵称</th><th>角色</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Questions -->
+    <section id="view-questions" class="view" style="display:none">
+      <h2>试题管理</h2>
+      <div class="toolbar">
+        <button id="btn-new-question">添加题目</button>
+        <select id="filter-type"><option value="">全部题型</option></select>
+        <input id="question-filter" placeholder="按科目过滤"> <button id="btn-filter-question">过滤</button>
+        <input id="file-input" type="file" accept=".xlsx,.csv,.docx"> <button id="btn-import">导入题库</button>
+      </div>
+      <div id="questions-list"></div>
+    </section>
+
+    <!-- Exams -->
+    <section id="view-exams" class="view" style="display:none">
+      <h2>考试配置</h2>
+      <div class="toolbar">
+        <button id="btn-new-exam">新建试卷</button>
+      </div>
+      <div id="exam-list"></div>
+    </section>
+
+    <!-- Logs -->
+    <section id="view-logs" class="view" style="display:none">
+      <h2>日志管理</h2>
+      <div class="toolbar">
+        <input id="logs-filter" placeholder="按时间/用户/类型过滤"> <button id="btn-filter-logs">查询</button>
+      </div>
+      <div id="logs-list"></div>
+    </section>
+
+    <!-- Login -->
+    <section id="view-login" class="view" style="display:none">
+      <h2>管理员登录</h2>
+      <form id="login-form">
+        <label>用户名 <input name="username" required></label>
+        <label>密码 <input name="password" type="password" required></label>
+        <button type="submit">登录</button>
+      </form>
+      <div id="login-msg" class="muted"></div>
+    </section>
+
+    <!-- Modals -->
+    <div id="modal" class="modal" style="display:none">
+      <div class="modal-content">
+        <button class="modal-close" id="modal-close">✕</button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
